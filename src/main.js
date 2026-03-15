@@ -1,10 +1,20 @@
-
+const express = require('express');
 const logger = require('./logger');
+const routes = require('./routes');
+// Tuodaan moduulit
 
-logger.log('info', 'This is an informational message.');
-logger.log('warn', 'This is a warning message.');
-logger.log('error', 'This is an error message.');
+const app = express()
+const port = 3000 // Käytetään porttia 3000
 
-logger.info('This is another informational message.');
-logger.warn('This is another warning message.');
-logger.error('This is another error message.');
+logger.info('[MAIN] Starting');
+
+app.use('/', routes); 
+
+const server = app.listen(port, () => {
+    console.log(`Server running on port ${port}`);
+});
+
+process.on('SIGINT', () => {
+    logger.info('[MAIN] Stopping');
+    server.close(() => process.exit(0));
+});
